@@ -16,6 +16,11 @@ export function crearAuthCloudflare(database: D1Database) {
 }
 
 export async function obtenerAuthCloudflare() {
+  if (process.env.NODE_ENV === "development") {
+    const { auth } = await import("./auth");
+    return auth;
+  }
+
   const { env } = await getCloudflareContext();
 
   const database = (env as typeof env & { DB: D1Database }).DB;

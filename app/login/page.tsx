@@ -17,6 +17,7 @@ export default function LoginPage() {
       alert("Error al iniciar sesión: " + error.message);
     } else {
       alert("¡Sesión iniciada correctamente!");
+      window.location.href = "/club/perfil";
     }
   }
 
