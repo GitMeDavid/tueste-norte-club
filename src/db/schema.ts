@@ -1,5 +1,5 @@
-import { sqliteTable, text, integer, real } from "drizzle-orm/sqlite-core";
-import { relations } from "drizzle-orm";
+import { check, sqliteTable, text, integer, real } from "drizzle-orm/sqlite-core";
+import { relations, sql } from "drizzle-orm";
 
 export const planes = sqliteTable("planes", {
   id: integer("id").primaryKey({ autoIncrement: true }),
@@ -20,7 +20,15 @@ export const clientes = sqliteTable("clientes", {
   fechaAlta: integer("fecha_alta", { mode: "timestamp" })
     .notNull()
     .$defaultFn(() => new Date()),
-});
+  estadoSuscripcion: text("estado_suscripcion", { enum: ["activa", "pausada"] })
+    .notNull()
+    .default("activa"),
+}, (table) => [
+  check(
+    "clientes_estado_suscripcion_check",
+    sql`${table.estadoSuscripcion} in ('activa', 'pausada')`,
+  ),
+]);
 
 export const pedidos = sqliteTable("pedidos", {
   id: integer("id").primaryKey({ autoIncrement: true }),
