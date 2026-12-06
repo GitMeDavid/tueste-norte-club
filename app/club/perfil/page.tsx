@@ -5,6 +5,7 @@ import BotonCerrarSesion from "@/app/components/BotonCerrarSesion";
 import { obtenerBaseDeDatosCloudflare } from "@/src/db/database";
 import { clientes } from "@/src/db/schema";
 import { eq } from "drizzle-orm";
+import ControlesSuscripcion from "./ControlesSuscripcion";
 
 export default async function PerfilPage() {
   const auth = await obtenerAuthCloudflare();
@@ -30,7 +31,10 @@ export default async function PerfilPage() {
       <h2>Mi suscripción</h2>
 
       {suscripcion ? (
-        <p>Plan contratado: {suscripcion.planId}</p>
+        <>
+          <p>Plan contratado: {suscripcion.planId}</p>
+          <ControlesSuscripcion estado={suscripcion.estadoSuscripcion} />
+        </>
       ) : (
         <p>No tienes ninguna suscripción registrada.</p>
       )}
