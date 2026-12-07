@@ -15,6 +15,13 @@
       "when": 1794772531896,
       "tag": "0001_careful_jubilee",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1796583177170,
+      "tag": "0002_estado_suscripcion",
+      "breakpoints": true
     }
   ]
 }
