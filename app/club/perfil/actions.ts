@@ -24,35 +24,49 @@ async function cambiarEstadoSuscripcion(
     const session = await auth.api.getSession({ headers: await headers() });
 
     if (!session?.user.id) {
-      return { ok: false, mensaje: "Debes iniciar sesión para cambiar tu suscripción." };
+      return {
+        ok: false,
+        mensaje: "Debes iniciar sesión para cambiar tu suscripción.",
+      };
     }
 
     const db = await obtenerBaseDeDatosCloudflare();
     const resultado = await db
       .update(clientes)
       .set({ estadoSuscripcion: estadoNuevo })
-      .where(and(
-        eq(clientes.userId, session.user.id),
-        eq(clientes.estadoSuscripcion, estadoAnterior),
-      ))
+      .where(
+        and(
+          eq(clientes.userId, session.user.id),
+          eq(clientes.estadoSuscripcion, estadoAnterior),
+        ),
+      )
       .run();
 
-    const filasModificadas = "changes" in resultado ? resultado.changes : resultado.meta.changes;
+    const filasModificadas =
+      "changes" in resultado ? resultado.changes : resultado.meta.changes;
     if (filasModificadas === 0) {
       return {
         ok: false,
         mensaje: `No tienes una suscripción ${estadoAnterior} para realizar esta operación.`,
       };
     }
-  } catch {
-    return { ok: false, mensaje: "No se pudo guardar el cambio de la suscripción." };
+  } catch (error) {
+    console.error("Error al cambiar el estado de la suscripción:", error);
+
+    return {
+      ok: false,
+      mensaje: "No se pudo guardar el cambio de la suscripción.",
+    };
   }
 
   revalidatePath("/club/perfil");
 
   return {
     ok: true,
-    mensaje: estadoNuevo === "pausada" ? "Suscripción pausada." : "Suscripción reanudada.",
+    mensaje:
+      estadoNuevo === "pausada"
+        ? "Suscripción pausada."
+        : "Suscripción reanudada.",
   };
 }
 
@@ -60,6 +74,8 @@ export async function pausarSuscripcion(...argumentos: []): Promise<Resultado> {
   return cambiarEstadoSuscripcion(argumentos, "activa", "pausada");
 }
 
-export async function reanudarSuscripcion(...argumentos: []): Promise<Resultado> {
+export async function reanudarSuscripcion(
+  ...argumentos: []
+): Promise<Resultado> {
   return cambiarEstadoSuscripcion(argumentos, "pausada", "activa");
 }

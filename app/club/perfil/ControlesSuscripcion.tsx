@@ -48,8 +48,8 @@ export default function ControlesSuscripcion({ estado }: { estado: EstadoSuscrip
       <button
         type="button"
         onClick={cambiarEstado}
-        aria-disabled={procesando}
-        className="mt-4 rounded bg-amber-900 px-4 py-2 text-white aria-disabled:cursor-wait aria-disabled:opacity-70"
+        disabled={procesando}
+        className="mt-4 rounded bg-amber-900 px-4 py-2 text-white disabled:cursor-wait disabled:opacity-70"
       >
         {etiqueta}
       </button>
