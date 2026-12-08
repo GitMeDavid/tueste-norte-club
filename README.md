@@ -377,3 +377,43 @@ La aplicación publicada utiliza Cloudflare D1 y los secretos `BETTER_AUTH_SECRE
 - Registro y consulta de una suscripción desde el perfil.
 - Comprobación de que la API de pedidos exige autenticación y devuelve únicamente los pedidos asociados al usuario.
   
+  ---
+
+# Tueste Norte Club - Semana 9
+
+## 15. Inteligencia artificial aplicada al desarrollo web
+
+Durante la Semana 9 se ha trabajado con inteligencia artificial como herramienta de apoyo al desarrollo, utilizando especificaciones, planificación, revisión de código y pruebas de funcionamiento.
+
+### Encargo final - Pausa y reanudación de suscripciones
+
+Se ha incorporado una nueva funcionalidad que permite a los socios pausar y reanudar su suscripción desde su perfil privado.
+
+### Funcionalidades desarrolladas
+
+- Pausa y reanudación de suscripciones.
+- Confirmación previa de ambas operaciones.
+- Visualización del estado activo o pausado.
+- Persistencia del estado en la base de datos.
+- Conservación del plan contratado.
+- Validación de las operaciones en el servidor.
+- Control de acceso mediante autenticación.
+
+### Despliegue en Cloudflare
+
+Se ha creado un Worker independiente y una base de datos D1 exclusiva para la Semana 9, conservando los despliegues anteriores.
+
+### Comprobaciones realizadas en producción
+
+- Registro y autenticación de usuarios.
+- Alta de suscripciones.
+- Pausa y reanudación de suscripciones.
+- Persistencia de los estados tras actualizar la página.
+- Verificación directa de los datos en Cloudflare D1.
+
+### Enlaces
+
+- Repositorio: https://github.com/GitMeDavid/tueste-norte-club
+- Aplicación publicada: https://tueste-norte-club-semana9.hola-workers-david.workers.dev/
+- Pull Request del despliegue: https://github.com/GitMeDavid/tueste-norte-club/pull/2
+- Pull Request de implementación: https://github.com/GitMeDavid/tueste-norte-club/pull/1
