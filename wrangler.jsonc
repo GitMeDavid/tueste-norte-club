@@ -1,21 +1,22 @@
 {
-	"$schema": "node_modules/wrangler/config-schema.json",
-	"name": "tueste-norte-club",
-	"main": ".open-next/worker.js",
-	"compatibility_date": "2026-11-18",
-	"compatibility_flags": [
-		"nodejs_compat"
-	],
-	"assets": {
-		"directory": ".open-next/assets",
-		"binding": "ASSETS",
-	},
-	"d1_databases": [
-		{
-			"binding": "DB",
-			"database_name": "tueste-norte-club-db",
-			"database_id": "9992808c-f693-434b-8201-f1a32643479b",
-            "migrations_dir": "drizzle"
-		}
-	],
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tueste-norte-club-semana9",
+  "vars": {
+    "BETTER_AUTH_URL": "https://tueste-norte-club-semana9.hola-workers-david.workers.dev",
+  },
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-18",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS",
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "tueste-norte-club-semana9-db",
+      "database_id": "bf330b4c-aaa3-4f79-b58e-a6a41a05c4c5",
+      "migrations_dir": "drizzle",
+    },
+  ],
 }
